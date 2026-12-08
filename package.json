@@ -1,0 +1,6 @@
+{
+  "name": "incoterms-2020-explorer-clause-writer",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

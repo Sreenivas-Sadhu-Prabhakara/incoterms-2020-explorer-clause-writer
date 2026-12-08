@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Incoterms 2020 explorer &amp; clause writer · Open MSME</title>
+  <meta name="description" content="See exactly where cost and risk pass from seller to buyer under each of the 11 Incoterms® 2020 rules, price your quote for every rule, and copy a paste-ready delivery clause for your proforma — free, in your browser, for exporters in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Incoterms 2020 explorer &amp; clause writer · Open MSME">
+  <meta property="og:description" content="Animated cost/risk hand-off, the full responsibility matrix, a price build-up for all 11 rules and a paste-ready contract clause.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">incoterms 2020</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Export · India &amp; Philippines</div>
+        <h1>Incoterms 2020 explorer &amp; clause writer</h1>
+        <p class="lede">Before you quote “CIF” or “FOB”, see exactly where your cost and your risk end — then price the quote for that rule and copy a clean delivery clause into the proforma.</p>
+        <div class="who">
+          <span class="pill">Small exporters &amp; sales staff</span>
+          <span class="pill reg">Incoterms® 2020 (ICC)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="card" aria-labelledby="h-pick">
+        <h2 id="h-pick">1 · Pick a rule</h2>
+        <div class="field">
+          <label id="l-any">Any mode of transport</label>
+          <div class="seg rules" role="group" aria-labelledby="l-any" data-group="any"></div>
+        </div>
+        <div class="field">
+          <label id="l-sea">Sea and inland waterway only</label>
+          <div class="seg rules" role="group" aria-labelledby="l-sea" data-group="sea"></div>
+        </div>
+        <p class="rulename" id="rule-name" aria-live="polite">—</p>
+
+        <div class="row3">
+          <div class="field">
+            <label for="mode">Main transport mode</label>
+            <select id="mode">
+              <option value="sea">Sea</option>
+              <option value="air">Air</option>
+              <option value="road">Road</option>
+              <option value="rail">Rail</option>
+              <option value="multimodal">Multimodal</option>
+            </select>
+          </div>
+          <div class="field" id="handover-field">
+            <label for="handover">Hand-over to carrier <span class="hint">FCA · CPT · CIP</span></label>
+            <select id="handover">
+              <option value="terminal">At a terminal / ICD / CFS</option>
+              <option value="premises">At the seller's premises</option>
+            </select>
+          </div>
+          <div class="field checks">
+            <label class="chk"><input type="checkbox" id="containerised" checked> Containerised cargo</label>
+            <label class="chk"><input type="checkbox" id="destIncluded"> Seller's freight contract includes destination handling / unloading</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-route">
+        <h2 id="h-route">2 · Where cost and risk hand over</h2>
+        <div class="route" id="route" aria-hidden="true">
+          <div class="track"></div>
+          <div class="bar cost"><span class="fill" id="cost-fill"></span></div>
+          <div class="bar risk"><span class="fill" id="risk-fill"></span></div>
+          <div class="pin cost-pin" id="cost-pin">cost</div>
+          <div class="pin risk-pin" id="risk-pin">risk</div>
+          <div class="cargo" id="cargo"></div>
+          <ol class="stops" id="stops"></ol>
+        </div>
+        <div class="legend"><span class="sw s"></span> Seller <span class="sw b"></span> Buyer</div>
+        <p class="caption" id="caption" aria-live="polite">—</p>
+        <dl class="handoff">
+          <dt>Risk passes</dt><dd id="risk-text">—</dd>
+          <dt>Seller pays up to</dt><dd id="cost-text">—</dd>
+        </dl>
+        <div class="btnrow">
+          <button class="btn primary" id="play" type="button">▶ Play the shipment</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-matrix">
+        <h2 id="h-matrix">3 · Responsibility matrix</h2>
+        <p class="small">Who pays each cost under each rule. The highlighted column is your rule. <b>S</b> = seller, <b>B</b> = buyer; <i>opt</i> = no Incoterms obligation (shown against whoever carries the risk); † = follows the seller's contract of carriage.</p>
+        <div class="scrollx"><table class="matrix" id="matrix"></table></div>
+      </section>
+
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-cost">
+          <h2 id="h-cost">4 · Price the quote</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="currency">Contract currency</label>
+              <select id="currency">
+                <option>USD</option><option>EUR</option><option>GBP</option><option>AED</option>
+                <option>SGD</option><option>AUD</option><option>INR</option><option>PHP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exw">Ex-works price <span class="hint">goods, packed</span></label>
+              <div class="inp"><input type="text" id="exw" inputmode="decimal" value="10000"></div>
+            </div>
+          </div>
+          <div id="cost-inputs" class="costgrid"></div>
+          <div class="row2">
+            <div class="field">
+              <label for="insRate">Insurance premium rate <span class="hint">your insurer's quote</span></label>
+              <div class="inp has-suf"><input type="text" id="insRate" inputmode="decimal" value="0.2"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="coverage">Insured value <span class="hint">% of contract price</span></label>
+              <div class="inp has-suf"><input type="text" id="coverage" inputmode="numeric" value="110"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <p class="err" id="cost-err" role="alert"></p>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-res">
+          <h2 id="h-res">Your price</h2>
+          <div class="result-primary">
+            <div class="k" id="price-k">Quote</div>
+            <div class="v" id="price-main">—</div>
+            <div class="sub" id="price-sub">—</div>
+          </div>
+          <table class="breakdown" id="build"></table>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-cmp">
+        <h2 id="h-cmp">Same shipment, all eleven rules</h2>
+        <p class="small">What you would quote under each rule for the same costs, what the buyer still pays on top, and the buyer's landed cost. Quoting CIF at your FOB price gives away the difference.</p>
+        <div class="scrollx"><table class="breakdown cmp" id="compare"></table></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-clause">
+        <h2 id="h-clause">5 · Contract clause for the proforma</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="place" id="place-label">Named place</label>
+            <div class="inp"><input type="text" id="place" value="" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="shipPlace">Place of shipment / hand-over <span class="hint">C rules</span></label>
+            <div class="inp"><input type="text" id="shipPlace" value="" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="date">Delivery date or period <span class="hint">optional</span></label>
+            <div class="inp"><input type="text" id="date" value="" placeholder="e.g. on or before 31 March 2027" autocomplete="off"></div>
+          </div>
+          <div class="field" id="clauses-field">
+            <label for="insClauses">Insurance clauses <span class="hint">CIF · CIP</span></label>
+            <select id="insClauses">
+              <option value="">Incoterms minimum</option>
+              <option value="A">Institute Cargo Clauses (A)</option>
+              <option value="B">Institute Cargo Clauses (B)</option>
+              <option value="C">Institute Cargo Clauses (C)</option>
+            </select>
+          </div>
+        </div>
+        <label class="chk" id="bl-field"><input type="checkbox" id="onBoardBL"> FCA: buyer's carrier to issue an on-board bill of lading to the seller (for letters of credit)</label>
+        <ul class="warns" id="warns"></ul>
+        <label for="clause" class="sr">Clause text</label>
+        <textarea id="clause" rows="9" readonly></textarea>
+        <div class="btnrow">
+          <button class="btn primary" id="copy" type="button">Copy clause</button>
+          <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+          <span class="copied" id="copied" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How to read this</h2>
+        <p>Every Incoterms rule answers three questions: <strong>where the seller delivers</strong> (and so where risk of loss or damage passes), <strong>which costs each side pays</strong>, and <strong>who handles export and import clearance</strong>. Under E, F and D rules risk and cost change hands at the same point. Under the four <strong>C rules</strong> (CPT, CIP, CFR, CIF) they split: the seller pays carriage to the destination, but the buyer carries the risk from shipment. That split is where most quoting mistakes and transit-damage disputes start.</p>
+        <p>The <strong>price build-up</strong> adds to your ex-works price every cost the rule puts on you. For CIF and CIP — and, as a sensible precaution, D rules where you carry the transit risk — insurance is priced on the final contract price at the cover you choose, so the premium is grossed up into the quote: <code>price = costs ÷ (1 − rate × cover)</code>.</p>
+        <details class="assumptions">
+          <summary>Assumptions &amp; scope</summary>
+          <p>The route is simplified to five stops. For D rules and CPT / CIP the named place is taken to be the final destination; if you name the destination port or terminal instead, on-carriage and later costs fall to the buyer. FAS, FOB, CFR and CIF are meant for sea and inland-waterway transport where goods are put alongside or on board a vessel; for containers handed over at a terminal, FCA, CPT or CIP fit better.</p>
+          <p>Where destination handling and unloading follow the seller's contract of carriage (†), tick the box if your freight booking includes them. Under rules with no insurance obligation, the tool shows insurance against the party that carries the transit risk; it is not required by Incoterms.</p>
+          <p>Amounts are kept in whole minor units (cents, paise, centavos). Rates, duties and freight are your own inputs — nothing is looked up. Nothing leaves your browser.</p>
+          <p>Incoterms rules do not deal with transfer of title, payment, or what happens on breach of contract; the clause says so. They also do not fix what you enter on a GST export invoice, an Indian shipping bill or a Philippine BOC export declaration — those forms ask for the delivery term and values in their own way; check current rules.</p>
+        </details>
+        <div class="note">Incoterms® is a registered trademark of the International Chamber of Commerce. This tool is not affiliated with ICC; it summarises the rules in plain words and does not replace the official Incoterms® 2020 text. Check the clause against your contract and with your freight forwarder or bank before you sign.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/incoterms.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
